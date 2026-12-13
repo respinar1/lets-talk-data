@@ -220,7 +220,15 @@ Each volume is sold on its own, or all four together as a bundle. Store links ar
 
 ## Run the examples
 
-Every code example in the book is in the [`examples`](examples) folder, one folder per chapter. Each file name starts with its topic number, so `1-1-facts-and-dimensions.sql` is topic 1.1.
+Every code example in the series is in the [`examples`](examples) folder, with one folder per volume and one folder per chapter inside it. Each file name starts with its topic number, so `1-1-facts-and-dimensions.sql` is topic 1.1.
+
+| Folder | What's in it |
+| --- | --- |
+| [`examples/vol-1-foundations`](examples/vol-1-foundations) | PostgreSQL examples for every Volume 1 topic, plus a few BigQuery, Docker Compose, Airflow and dbt files |
+| [`examples/vol-2-toolbox`](examples/vol-2-toolbox) | Shell, Git, Docker and Airflow examples for Volume 2. Run them in an empty scratch folder, because they create and delete files |
+| [`examples/vol-3-desk-reference`](examples/vol-3-desk-reference) | The Volume 3 SQL reference with its sample data, Python examples, commands, and ready-to-copy templates |
+
+Volume 4 is a practice book, so it has no example files.
 
 1. Download this repository: click **Code**, then **Download ZIP**, and unzip it. Or run `git clone https://github.com/respinar1/lets-talk-data.git`.
 2. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/).
@@ -236,7 +244,7 @@ Every code example in the book is in the [`examples`](examples) folder, one fold
    ```
    CREATE DATABASE topic_1_1;
    \c topic_1_1
-   \i /examples/chapter-1-data-modeling/1-1-facts-and-dimensions.sql
+   \i /examples/vol-1-foundations/chapter-1-data-modeling/1-1-facts-and-dimensions.sql
    ```
 
    To start over: `\c postgres`, then `DROP DATABASE topic_1_1;`
@@ -249,6 +257,14 @@ Every code example in the book is in the [`examples`](examples) folder, one fold
 | `.yml`, `.py` | Docker Compose, dbt and Airflow files | Read them alongside the book |
 
 Topic 3.3 includes a statement that is meant to fail. The SQL prompt shows the error and carries on.
+
+For the Volume 3 SQL reference, load its sample data once, then run any example in any order:
+
+```
+CREATE DATABASE desk_reference;
+\c desk_reference
+\i /examples/vol-3-desk-reference/chapter-1-sql-reference/1-0-sample-data.sql
+```
 
 ## About the author
 

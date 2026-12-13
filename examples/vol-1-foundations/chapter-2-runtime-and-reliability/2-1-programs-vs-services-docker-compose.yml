@@ -1,0 +1,12 @@
+services:
+  kitchen:                          # the service: stays running and waits for requests
+    image: postgres:15
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]   # asks "is the kitchen ready to take an order?"
+      interval: 5s                  # ask every 5 seconds
+      retries: 10                   # give up as unhealthy after 10 failed checks
+  order_job:                        # the program: runs once and exits
+    build: .
+    depends_on:
+      kitchen:
+        condition: service_healthy  # wait until the kitchen is ready, not just started

@@ -1,0 +1,47 @@
+# compose.yaml                                # [R] the default file name Compose looks for
+services:
+  # [R] service name; other services reach it as "db"
+  db:
+    # [R] pinned image
+    image: postgres:16
+    # [R] settings the image reads on first start
+    environment:
+      POSTGRES_USER: pipeline
+      # [R] from .env, with a local default
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-changeme}
+      POSTGRES_DB: warehouse
+    # [R] keep data when the container is replaced
+    volumes:
+      # [R] named volume mounted at the data folder
+      - dbdata:/var/lib/postgresql/data
+    # [O] publish only if you connect from your machine
+    ports:
+      # [O] host:container
+      - "5432:5432"
+    # [R] lets dependants wait for readiness
+    healthcheck:
+      # [R] $$ is a literal $ for Compose
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      # [O] how often to check
+      interval: 5s
+      # [O] how long one check may take
+      timeout: 3s
+      # [O] failures before "unhealthy"
+      retries: 10
+      # [O] grace time at startup
+      start_period: 10s
+  app:
+    # [R] build from the Dockerfile in this folder
+    build: .
+    environment:
+      # [R] host is the service name
+      DATABASE_URL: postgresql://pipeline:${DB_PASSWORD:-changeme}@db:5432/warehouse
+    depends_on:
+      db:
+        # [R] start after the health check passes
+        condition: service_healthy
+    # [O] do not restart a finished job
+    restart: "no"
+# [R] declare the named volume
+volumes:
+  dbdata:

@@ -1,0 +1,19 @@
+# [R] same name as profile: in dbt_project.yml
+my_pipeline:
+  # [R] the default target
+  target: dev
+  outputs:
+    # [R] a target name used with --target
+    dev:
+      # [R] the adapter
+      type: postgres
+      host: localhost
+      port: 5432
+      user: pipeline
+      # [R] read from the environment, never typed in
+      password: "{{ env_var('DBT_PASSWORD') }}"
+      dbname: warehouse
+      # [R] where dbt creates objects
+      schema: analytics_dev
+      # [O] models built in parallel
+      threads: 4

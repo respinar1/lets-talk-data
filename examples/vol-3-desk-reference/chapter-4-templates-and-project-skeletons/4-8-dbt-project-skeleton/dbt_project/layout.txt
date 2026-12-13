@@ -1,0 +1,12 @@
+dbt_project/                     # [R]
+├── dbt_project.yml              # [R] project settings
+├── models/
+│   ├── staging/
+│   │   ├── _sources.yml         # [R] declares the raw tables
+│   │   ├── _staging.yml         # [R] tests and docs for staging models
+│   │   └── stg_orders.sql       # [R] one cleaned model per raw table
+│   └── marts/
+│       └── fct_orders.sql       # [R] a model for users
+├── tests/                       # [O] custom SQL tests
+├── seeds/                       # [O] small CSV lookups
+└── macros/                      # [O] reusable SQL snippets

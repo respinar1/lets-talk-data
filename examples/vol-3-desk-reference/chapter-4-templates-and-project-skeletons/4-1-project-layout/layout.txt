@@ -1,0 +1,26 @@
+my-pipeline/                    # [R] repository root
+├── README.md                   # [R] what it is, how to set up, how to run, how to test
+├── .gitignore                  # [R] keeps secrets, caches and data out of Git (4.3)
+├── .env.example                # [R] names of settings, with fake values (4.3)
+├── .env                        # [R] your real local values; never committed
+├── requirements.txt            # [R] pinned Python dependencies
+├── Dockerfile                  # [O] if the project runs in a container (4.5)
+├── compose.yaml                # [O] if it needs a database or other services (4.6)
+├── .github/
+│   ├── workflows/ci.yml        # [O] tests on every pull request (4.4)
+│   └── pull_request_template.md  # [O] checklist shown on new pull requests (4.3)
+├── src/
+│   └── pipeline/
+│       ├── __init__.py         # [R] makes the folder importable
+│       ├── extract.py          # [R] read from the source
+│       ├── transform.py        # [R] pure functions, easy to test
+│       └── load.py             # [R] write to the destination, rerunnable
+├── tests/
+│   └── test_transform.py       # [R] tests for the transformation functions (2.6)
+├── sql/                        # [O] raw SQL files
+├── dags/                       # [O] Airflow Dags (4.7)
+├── dbt_project/                # [O] dbt models and tests (4.8)
+├── scripts/
+│   └── run_daily.sh            # [O] small shell entry points (4.2)
+├── data/                       # [O] local sample data, ignored by Git
+└── docs/                       # [O] design notes

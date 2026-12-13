@@ -1,0 +1,13 @@
+# [R] first stage: the full image with build tools
+FROM python:3.12 AS build
+WORKDIR /app
+COPY requirements.txt .
+# [R] install into a separate folder so it can be copied out
+RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+# [R] final stage: the smaller image that ships
+FROM python:3.12-slim
+WORKDIR /app
+# [R] bring across only the installed packages
+COPY --from=build /install /usr/local
+COPY . .
+CMD ["python", "-m", "pipeline.main"]

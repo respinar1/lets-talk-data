@@ -1,0 +1,11 @@
+name: my_pipeline                  # [R] project name
+version: "1.0.0"                   # [R]
+config-version: 2                  # [R] current configuration format
+profile: my_pipeline               # [R] must match a profile name in profiles.yml
+model-paths: ["models"]            # [O] default
+models:                            # [R] settings for models
+  my_pipeline:                     # [R] your project name
+    staging:                       # [O] folder name
+      +materialized: view          # [O] staging models as views
+    marts:                         # [O]
+      +materialized: table         # [O] marts as tables

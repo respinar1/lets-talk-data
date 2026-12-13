@@ -1,0 +1,4 @@
+crontab -l                 # show your jobs
+crontab -e                 # edit your jobs
+# m h dom mon dow  command
+0 2 * * * /usr/bin/env bash /opt/jobs/load.sh >> /var/log/load.log 2>&1

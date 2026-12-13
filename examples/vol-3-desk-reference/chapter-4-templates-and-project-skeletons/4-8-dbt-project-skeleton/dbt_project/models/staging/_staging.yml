@@ -1,0 +1,10 @@
+# models/staging/_staging.yml
+version: 2                         # [R]
+models:                            # [R]
+  - name: stg_orders               # [R] must match the file name
+    description: One row per order.   # [O] documentation
+    columns:                       # [O]
+      - name: order_id             # [R] a column to test
+        data_tests:                # [R] use "tests:" in versions before dbt 1.8
+          - unique                 # [R] no duplicate keys
+          - not_null               # [R] no missing keys

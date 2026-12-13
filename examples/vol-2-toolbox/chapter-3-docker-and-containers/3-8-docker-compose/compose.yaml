@@ -1,0 +1,25 @@
+# compose.yaml
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: crew
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-changeme}
+      POSTGRES_DB: dock
+    volumes:
+      - dockdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://crew:${DB_PASSWORD:-changeme}@db:5432/dock
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  dockdata:

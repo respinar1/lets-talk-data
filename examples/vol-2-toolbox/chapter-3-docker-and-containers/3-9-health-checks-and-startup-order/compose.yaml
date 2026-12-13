@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: crew
+      POSTGRES_PASSWORD: changeme
+      POSTGRES_DB: dock
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  migrate:
+    image: postgres:16
+    command: ["psql", "postgresql://crew:changeme@db:5432/dock", "-c", "SELECT 1"]
+    depends_on:
+      db:
+        condition: service_healthy
+  app:
+    image: alpine:3.20
+    command: ["echo", "app started after migrate"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully

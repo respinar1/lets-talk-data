@@ -215,8 +215,7 @@ The full volume has 55 more topics in this format. [Download Chapter 1 free](../
 
 ## Get the full guide
 
-<!-- Replace this paragraph with your store links when the store is live. -->
-Each volume is sold on its own, or all four together as a bundle. Store links are coming soon. In the meantime, every volume has a free sample: see [The series](#the-series).
+Each volume is sold on its own, or all four together as a bundle, at the [Let's Talk Data store on Payhip](https://payhip.com/letstalkdataguide). Every volume also has a free sample: see [The series](#the-series).
 
 ## Run the examples
 

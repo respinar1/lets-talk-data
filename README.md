@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="#read-a-free-topic">Read a free topic</a> ·
-  <a href="../../releases/latest">Download the free Chapter 1</a> ·
+  <a href="../../releases/tag/vol-1-v1.0">Download the free Chapter 1</a> ·
   <a href="#run-the-examples">Run the examples</a> ·
   <a href="#get-the-full-guide">Get the full guide</a>
 </p>
@@ -94,7 +94,7 @@ Here is topic 2.4 from Volume 1, shortened slightly for this page.
 >
 > Recovery is “run it again,” with no cleanup. With an unstable key such as a timestamp, Run 2 would find nothing and add 100 more lines, leaving every guest in the book twice.
 
-The full volume has 55 more topics in this format. [Download Chapter 1 free](../../releases/latest) to read eight more.
+The full volume has 55 more topics in this format. [Download Chapter 1 free](../../releases/tag/vol-1-v1.0) to read eight more.
 
 ## What’s in Volume 1: The Foundations
 
@@ -206,17 +206,17 @@ The full volume has 55 more topics in this format. [Download Chapter 1 free](../
 
 ## The series
 
-| Volume | Title | What it covers |
-| --- | --- | --- |
-| 1 | **The Foundations** | Data engineering concepts (this volume) |
-| 2 | The Toolbox | Shell, Git and GitHub, Docker, Airflow and dbt |
-| 3 | The Desk Reference | SQL, Python libraries, a command reference, templates and a glossary |
-| 4 | Practice and Solutions | Multiple-choice problems for Volumes 1 to 3, with an answer key and explained solutions |
+| Volume | Title | What it covers | Free sample |
+| --- | --- | --- | --- |
+| 1 | **The Foundations** | Data engineering concepts (this page) | [Chapter 1](../../releases/tag/vol-1-v1.0) |
+| 2 | The Toolbox | Shell, Git and GitHub, Docker, Airflow and dbt | [Chapter 1](../../releases/tag/vol-2-v1.0) |
+| 3 | The Desk Reference | SQL, Python libraries, a command reference, templates and a glossary | [Chapter 1](../../releases/tag/vol-3-v1.0) |
+| 4 | Practice and Solutions | 310 multiple-choice problems on Volumes 1 to 3, with explained solutions | [Volume 1, Chapter 1 problems and solutions](../../releases/tag/vol-4-v1.0) |
 
 ## Get the full guide
 
 <!-- Replace this paragraph with your store links when the store is live. -->
-Each volume is sold on its own, or all four together as a bundle. Store links are coming soon. In the meantime, [download Chapter 1 free](../../releases/latest).
+Each volume is sold on its own, or all four together as a bundle. Store links are coming soon. In the meantime, every volume has a free sample: see [The series](#the-series).
 
 ## Run the examples
 
@@ -278,4 +278,4 @@ Found a mistake, or know a clearer way to explain something? [Report an error](.
 
 ## License
 
-The example files are free to use under the [MIT License](LICENSE). The book itself is copyrighted and is not included in this repository, apart from the free sample in [Releases](../../releases/latest).
+The example files are free to use under the [MIT License](LICENSE). The book itself is copyrighted and is not included in this repository, apart from the free samples in [Releases](../../releases).
